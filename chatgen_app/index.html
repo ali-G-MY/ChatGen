@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- PayPal SDK para la versión VIP -->
+    <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+    <!-- SVG Logos definidos como símbolos -->
+    <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="logo-gemini" viewBox="0 0 28 28">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#4285F4"/><stop offset=".5" stop-color="#9B72FF"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs>
+        <path d="M14 2C14 8.627 8.627 14 2 14C8.627 14 14 19.373 14 26C14 19.373 19.373 14 26 14C19.373 14 14 8.627 14 2Z" fill="url(#gg)"/>
+      </symbol>
+      <symbol id="logo-openai" viewBox="0 0 41 41">
+        <path d="M37.532 16.87a9.963 9.963 0 0 0-.856-8.184 10.078 10.078 0 0 0-10.855-4.835 9.964 9.964 0 0 0-6.99-3.118 10.079 10.079 0 0 0-9.617 6.977 9.967 9.967 0 0 0-6.663 4.834 10.079 10.079 0 0 0 1.24 11.817 9.965 9.965 0 0 0 .856 8.185 10.079 10.079 0 0 0 10.855 4.835 9.965 9.965 0 0 0 6.99 3.117 10.078 10.078 0 0 0 9.617-6.976 9.967 9.967 0 0 0 6.663-4.834 10.079 10.079 0 0 0-1.243-11.818zm-14.498 20.38a7.474 7.474 0 0 1-4.799-1.735c.061-.033.168-.091.237-.134l7.964-4.6a1.294 1.294 0 0 0 .655-1.134V19.054l3.366 1.944a.12.12 0 0 1 .066.092v9.299a7.505 7.505 0 0 1-7.49 7.46zM6.392 33.64a7.471 7.471 0 0 1-.894-5.023c.06.036.162.099.237.141l7.964 4.6a1.297 1.297 0 0 0 1.308 0l9.724-5.614v3.888a.12.12 0 0 1-.048.103l-8.051 4.649a7.504 7.504 0 0 1-10.24-2.744zM4.297 13.62A7.469 7.469 0 0 1 8.2 10.333c0 .068-.004.19-.004.274v9.201a1.294 1.294 0 0 0 .654 1.132l9.723 5.614-3.366 1.944a.12.12 0 0 1-.114.012L7.044 23.86a7.504 7.504 0 0 1-2.747-10.24zm27.658 6.437l-9.724-5.615 3.367-1.943a.121.121 0 0 1 .114-.012l8.048 4.648a7.498 7.498 0 0 1-1.158 13.528v-9.476a1.293 1.293 0 0 0-.647-1.13zm3.35-5.043c-.059-.037-.162-.099-.236-.141l-7.965-4.6a1.298 1.298 0 0 0-1.308 0l-9.723 5.614v-3.888a.12.12 0 0 1 .048-.103l8.05-4.645a7.497 7.497 0 0 1 11.135 7.763zm-21.063 6.929l-3.367-1.944a.12.12 0 0 1-.065-.092v-9.299a7.497 7.497 0 0 1 12.293-5.756 6.94 6.94 0 0 0-.236.134l-7.965 4.6a1.294 1.294 0 0 0-.654 1.132l-.006 11.225zm1.829-3.943l4.33-2.501 4.332 2.497v4.998l-4.331 2.5-4.331-2.5V18z" fill="currentColor"/>
+      </symbol>
+      <symbol id="logo-claude" viewBox="0 0 24 24">
+        <path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-1.35-.097v-.43l.187-.066 2.714-.558 2.729-.489 2.213-.399.803-.182.08-.199-.08-.147-.622-.048-2.552-.088-2.268-.066-1.716-.1-.939-.158v-.44l.208-.087 1.952-.419 2.876-.538 2.635-.408 1.197-.22.08-.19-.096-.14-.725-.027-3.183-.1-1.942-.056-.899-.042-.495-.065v-.398l.415-.142 2.532-.414 2.668-.377 2.083-.266.979-.14.08-.2-.08-.146-.615-.04L5.44 6.44 3.22 6.35l-1.275-.057-.699-.1V5.7l.218-.095 2.56-.48 2.86-.467 2.405-.305 1.19-.157.08-.195-.08-.143-.68-.04-3.02-.1-1.792-.04-.946-.055-.534-.06v-.42l.314-.113 2.54-.404 2.804-.384 2.21-.27 1.037-.138.08-.2-.08-.147-.633-.04-2.918-.1-1.717-.04-.91-.055-.497-.06v-.4l.268-.107 1.81-.408 2.72-.494 2.325-.358.927-.143.08-.2-.08-.146-.58-.04-2.62-.1-1.536-.04-.827-.055L7.2 0V0h-.073C3.239 0 .59 2.648.59 5.883c0 1.01.263 1.96.713 2.783L4.709 15.955zm14.09-7.684c-.45.823-.713 1.773-.713 2.783 0 3.235 2.648 5.883 5.883 5.883h.073V16.8c.097 0 .194-.003.29-.009l-.29-.009-.073-.002c-2.85-.081-5.067-2.411-5.067-5.261 0-.983.267-1.9.737-2.682l-.84-.566zM24 12.938v.073C24 16.761 21.352 19.41 18.117 19.41c-1.01 0-1.96-.263-2.783-.713L8.045 23.41l-1.036.59h14.99C22.76 24 24 22.761 24 21.01V12.938z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+      </symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+      </symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+      </symbol>
+    </svg>
+    <title>ChatGen — Multi-IA: Gemini · ChatGPT · Claude</title>
+    <meta name="description" content="ChatGen: Habla con Gemini, ChatGPT y Claude en un solo lugar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_vip.css">
+</head>
+<body>
+
+    <!-- ====== SETTINGS MODAL ====== -->
+    <div class="modal-backdrop" id="settingsModal" style="display:none;">
+        <div class="settings-card">
+            <div class="settings-header">
+                <h2>⚙️ API Keys</h2>
+                <button class="close-modal" onclick="closeSettings()">✕</button>
+            </div>
+            <p class="settings-desc">Agrega tus API Keys para activar cada IA. Se guardan solo en tu navegador.</p>
+
+            <div class="api-provider-row">
+                <div class="provider-logo gemini-logo"><svg width="20" height="20"><use href="#logo-gemini"/></svg></div>
+                <div class="provider-info">
+                    <div class="provider-name">Google Gemini</div>
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" class="get-key">Obtener gratis →</a>
+                </div>
+                <input type="password" id="keyGemini" class="key-field" placeholder="AIzaSy...">
+            </div>
+            <div class="api-provider-row">
+                <div class="provider-logo openai-logo"><svg width="20" height="20"><use href="#logo-openai"/></svg></div>
+                <div class="provider-info">
+                    <div class="provider-name">OpenAI (ChatGPT)</div>
+                    <a href="https://platform.openai.com/api-keys" target="_blank" class="get-key">Obtener →</a>
+                </div>
+                <input type="password" id="keyOpenAI" class="key-field" placeholder="sk-...">
+            </div>
+            <div class="api-provider-row">
+                <div class="provider-logo claude-logo"><svg width="20" height="20"><use href="#logo-claude"/></svg></div>
+                <div class="provider-info">
+                    <div class="provider-name">Anthropic (Claude)</div>
+                    <a href="https://console.anthropic.com/keys" target="_blank" class="get-key">Obtener →</a>
+                </div>
+                <input type="password" id="keyClaude" class="key-field" placeholder="sk-ant-...">
+            </div>
+
+            <button class="save-keys-btn" onclick="saveKeys()">💾 Guardar Keys</button>
+            <button onclick="hardResetApp()" style="margin-top:10px; background:rgba(255,0,0,0.15); border:1px solid rgba(255,0,0,0.4); color:#ff6b6b; width:100%; padding:10px; border-radius:8px; cursor:pointer; font-family:inherit; font-weight:bold; font-size:0.75rem; transition:0.2s">⚠️ REINICIO TOTAL (Borrar todo y empezar de cero)</button>
+            <p class="settings-note">🔒 Solo se guardan en tu navegador, nunca en servidores externos.</p>
+        </div>
+    </div>
+
+    <!-- ====== PARTICLES ====== -->
+    <div class="particles" id="particles"></div>
+
+    <!-- ====== VIP UPGRADE MODAL ====== -->
+    <div class="modal-backdrop" id="vipModal" style="display:none;">
+        <div class="modal-content vip-card">
+            <div class="vip-badge-ribbon">VIP ELITE</div>
+            <h2 class="vip-title">CHATGEN <span class="vip-glow">VIP</span></h2>
+            <p class="vip-desc">Desbloquea el poder absoluto. Ali_GamerPro10K te trae la versión definitiva para gamers y profesionales.</p>
+            
+            <ul class="vip-perks">
+                <li>💎 <strong>IAs de Élite:</strong> GPT-4o y Claude 3 Opus sin límites.</li>
+                <li>🎨 <strong>Estudio Real:</strong> Generación de Imágenes y Videos IA reales (Pollinations AI).</li>
+                <li>🚀 <strong>Velocidad Extrema:</strong> Sin tiempos de espera ni restricciones.</li>
+                <li>✨ <strong>Estatus VIP:</strong> Interfaz exclusiva de oro y diamante.</li>
+            </ul>
+
+            <div class="vip-price-container">
+                <span class="vip-old-price">$1,999.00</span>
+                <span class="vip-new-price">$999.00 USD</span>
+            </div>
+
+            <div id="paypal-button-container"></div>
+            
+            <button class="close-vip-btn" onclick="closeVipModal()">Quizás luego</button>
+        </div>
+    </div>
+
+    <!-- ====== APP ====== -->
+    <div class="app" id="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <span class="brand-chat">Chat</span><span class="brand-gen">Gen</span>
+                </div>
+                <button class="new-chat-btn" onclick="newChat()" id="newChatBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+                    Nuevo Chat
+                </button>
+            </div>
+
+            <!-- MODES SELECTOR -->
+            <div class="provider-section">
+                <div class="provider-label">MODO CREATIVO</div>
+                <div class="mode-tabs">
+                    <button class="mode-tab active" id="mode-text" onclick="setMode('text')">
+                        <svg width="18" height="18"><use href="#icon-text"/></svg>
+                        <span>Chat</span>
+                    </button>
+                    <button class="mode-tab" id="mode-image" onclick="setMode('image')">
+                        <svg width="18" height="18"><use href="#icon-image"/></svg>
+                        <span>Imagen</span>
+                    </button>
+                    <button class="mode-tab" id="mode-video" onclick="setMode('video')">
+                        <svg width="18" height="18"><use href="#icon-video"/></svg>
+                        <span>Video</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PROVIDER SELECTOR -->
+            <div class="provider-section" id="providerSelectSection">
+                <div class="provider-label">MODELO DE IA</div>
+                <div class="provider-tabs">
+                    <button class="provider-tab active" id="tab-gemini" onclick="selectProvider('gemini')">
+                        <span class="ptab-icon gemini-c"><svg width="16" height="16"><use href="#logo-gemini"/></svg></span>
+                        <span>Gemini</span>
+                    </button>
+                    <button class="provider-tab" id="tab-openai" onclick="selectProvider('openai')">
+                        <span class="ptab-icon openai-c"><svg width="16" height="16" fill="white"><use href="#logo-openai"/></svg></span>
+                        <span>ChatGPT</span>
+                        <span class="vip-lock-tag">VIP</span>
+                    </button>
+                    <button class="provider-tab" id="tab-claude" onclick="selectProvider('claude')">
+                        <span class="ptab-icon claude-c"><svg width="16" height="16" fill="white"><use href="#logo-claude"/></svg></span>
+                        <span>Claude</span>
+                        <span class="vip-lock-tag">VIP</span>
+                    </button>
+                </div>
+                <select class="model-sub-select" id="modelSubSelect" onchange="currentModel=this.value">
+                    <!-- Opciones dinámicas cargadas por script.js -->
+                </select>
+            </div>
+
+            <div class="history-section">
+                <div class="history-label">CONVERSACIONES</div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">Empieza un chat para ver el historial</div>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="quick-section-label">PREGUNTAS RÁPIDAS</div>
+                <button class="quick-btn" onclick="sendQuick('¿Cuál es el mejor videojuego del 2025?')">🎮 Mejor juego 2025</button>
+                <button class="quick-btn" onclick="sendQuick('Dame 10 ideas para videos de YouTube de gaming')">📈 Ideas para YouTube</button>
+                <button class="quick-btn" onclick="sendQuick('Recomiéndame un anime épico para ver')">🎌 Recomendar anime</button>
+                <button class="quick-btn" onclick="sendQuick('Escríbeme código HTML para una página web gaming')">💻 Código web gaming</button>
+                <div class="sidebar-actions">
+                    <button class="side-action-btn" onclick="openSettings()">⚙️ API Keys</button>
+                    <button class="side-action-btn danger" onclick="clearAllHistory()">🗑️ Borrar todo</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-area">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <button class="menu-toggle" onclick="toggleSidebar()" id="menuBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+                <div class="topbar-brand">
+                    <span class="brand-chat">Chat</span><span class="brand-gen">Gen</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="active-provider-badge" id="providerBadge">
+                        <span class="badge-dot gemini-dot"></span>
+                        <span id="providerLabel">Gemini 2.0 Flash</span>
+                    </div>
+                    <button class="settings-btn" onclick="openSettings()" title="Configurar API Keys">⚙️</button>
+                </div>
+            </header>
+
+            <!-- MESSAGES -->
+            <div class="messages" id="messages">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-logo">
+                        <span class="brand-chat">Chat</span><span class="brand-gen">Gen</span>
+                    </div>
+                    <h2 class="welcome-title">3 IAs. Un solo lugar.</h2>
+                    <p class="welcome-sub">Habla con Gemini, ChatGPT o Claude. Selecciona el modelo en el panel izquierdo.</p>
+                    <div class="provider-showcase">
+                        <div class="showcase-card" onclick="selectProvider('gemini')">
+                            <div class="sc-icon gemini-c"><svg width="22" height="22"><use href="#logo-gemini"/></svg></div>
+                            <div class="sc-name">Google Gemini</div>
+                            <div class="sc-desc">Rápido y gratuito</div>
+                        </div>
+                        <div class="showcase-card" onclick="selectProvider('openai')">
+                            <div class="sc-icon openai-c"><svg width="22" height="22" fill="white"><use href="#logo-openai"/></svg></div>
+                            <div class="sc-name">ChatGPT</div>
+                            <div class="sc-desc">GPT-4o Mini</div>
+                        </div>
+                        <div class="showcase-card" onclick="selectProvider('claude')">
+                            <div class="sc-icon claude-c"><svg width="22" height="22" fill="white"><use href="#logo-claude"/></svg></div>
+                            <div class="sc-name">Claude</div>
+                            <div class="sc-desc">Claude 3 Haiku</div>
+                        </div>
+                    </div>
+                    <div class="welcome-cards">
+                        <div class="welcome-card" onclick="sendQuick('Explícame cómo funciona la inteligencia artificial de forma sencilla')">
+                            <div class="wc-icon">🧠</div>
+                            <div class="wc-text">¿Cómo funciona la IA?</div>
+                        </div>
+                        <div class="welcome-card" onclick="sendQuick('Escríbeme el guion de un video de YouTube sobre gaming épico')">
+                            <div class="wc-icon">🎬</div>
+                            <div class="wc-text">Guion para YouTube</div>
+                        </div>
+                        <div class="welcome-card" onclick="sendQuick('Dame 10 ideas creativas de videos para un canal de gaming en YouTube')">
+                            <div class="wc-icon">💡</div>
+                            <div class="wc-text">Ideas para el canal</div>
+                        </div>
+                        <div class="welcome-card" onclick="sendQuick('Ayúdame a escribir código HTML CSS y JavaScript para una página web')">
+                            <div class="wc-icon">💻</div>
+                            <div class="wc-text">Ayuda con código</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TYPING INDICATOR -->
+            <div class="typing-row" id="typingRow" style="display:none;">
+                <div class="typing-avatar" id="typingAvatar">CG</div>
+                <div class="typing-bubble">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- INPUT -->
+            <div class="input-zone">
+                <div class="input-box">
+                    <textarea
+                        id="userInput"
+                        class="user-textarea"
+                        placeholder="Escríbele algo a ChatGen..."
+                        rows="1"
+                        onkeydown="handleKey(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="input-hint">
+                    <kbd>Enter</kbd> enviar &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> nueva línea &nbsp;·&nbsp;
+                    Modelo activo: <strong id="activeModelHint">Gemini 2.0 Flash</strong>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script_vip.js"></script>
+</body>
+</html>

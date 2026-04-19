@@ -1,0 +1,239 @@
+:root {
+    --bg-color: #f6f6f6;
+    --text-primary: #10a37f;
+    --text-dark: #202123;
+    --text-muted: #6e6e80;
+    --border-color: #d9d9e3;
+    --btn-border: #c5c5d2;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* Main Container */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+}
+
+/* Logo Header */
+.logo-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3rem;
+}
+
+.logo-icon {
+    color: var(--text-dark);
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Typography */
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.page-description {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+/* Email Form */
+.email-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 4px;
+    border: 1px solid var(--btn-border);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    transition: all 0.2s ease;
+    background-color: #fff;
+    color: var(--text-dark);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 1px var(--text-primary);
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.divider span {
+    padding: 0 10px;
+    font-size: 0.85rem;
+}
+
+/* Buttons Container */
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+/* Button Base */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    font-family: var(--font-family);
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+}
+
+/* Specific Buttons */
+.btn-google {
+    background-color: #ffffff;
+    color: var(--text-dark);
+    border-color: var(--btn-border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.btn-google:hover {
+    background-color: #f9f9f9;
+}
+
+.btn-apple {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.btn-apple:hover {
+    background-color: #333333;
+}
+
+/* Help Text */
+.help-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: left;
+    line-height: 1.6;
+}
+
+.help-text a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.help-text a:hover {
+    text-decoration: underline;
+}
+
+/* Verification Section */
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    margin-bottom: 2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--text-dark);
+}
+
+.code-inputs {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+.code-box {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+    border: 1px solid var(--btn-border);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--text-dark);
+    font-family: var(--font-family);
+    transition: all 0.2s;
+}
+
+.code-box:focus {
+    outline: none;
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px rgba(16, 163, 127, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 1.5rem;
+    }
+    
+    .page-title {
+        font-size: 1.75rem;
+    }
+
+    .code-box {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.25rem;
+    }
+}
