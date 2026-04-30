@@ -1,0 +1,17 @@
+{
+  "name": "Neo-Music",
+  "short_name": "Neo-Music",
+  "description": "Tu reproductor de música premium sin límites.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1DB954",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
