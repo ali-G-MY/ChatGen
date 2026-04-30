@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-Music - Web Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-nav">
+                <ul>
+                    <li class="active" onclick="showSection('home')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33zm-2-1.732a3 3 0 0 1 3 0l7.5 4.33a2 2 0 0 1 1 1.732V21a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.577a2 2 0 0 1 1-1.732l7.5-4.33z"></path></svg>
+                        <span>Home</span>
+                    </li>
+                    <li onclick="showSection('search')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24"><path d="M10.533 1.27a9.262 9.262 0 1 0 5.739 16.535l5.278 5.278a.75.75 0 1 0 1.061-1.06l-5.278-5.279A9.262 9.262 0 0 0 10.533 1.27zm-7.762 9.262a7.762 7.762 0 1 1 15.524 0 7.762 7.762 0 0 1-15.524 0z"></path></svg>
+                        <span>Search</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="library-section">
+                <div class="library-header">
+                    <div style="display: flex; align-items: center; gap: 12px; font-weight: 700;">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px;"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1.5-.866L15.5 2.134zM16 4.732l4 2.309V20h-4V4.732z"></path></svg>
+                        Your Library
+                    </div>
+                </div>
+                
+                <div class="sidebar-nav" style="margin-top: 10px;">
+                    <ul>
+                        <li onclick="createPlaylist()">
+                            <div style="width: 24px; height: 24px; background: #b3b3b3; border-radius: 2px; display: flex; align-items: center; justify-content: center; color: black;">+</div>
+                            <span>Create Playlist</span>
+                        </li>
+                        <li onclick="showSection('liked')">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #450af5, #c4efd9); border-radius: 2px; display: flex; align-items: center; justify-content: center; color: white;">❤</div>
+                            <span>Liked Songs</span>
+                        </li>
+                    </ul>
+                </div>
+                <hr style="border: 0.5px solid #282828; margin: 12px 0;">
+                <div id="sidebar-playlists"></div>
+            </div>
+                
+                <div class="premium-upgrade-card" onclick="window.location.href='premium.html'">
+                    <h4>Get Premium</h4>
+                    <p>Listen without limits.</p>
+                </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="nav-buttons">
+                    <div class="nav-btn"><svg viewBox="0 0 16 16" fill="white" width="16"><path d="M11.03.47a.75.75 0 0 1 0 1.06L4.56 8l6.47 6.47a.75.75 0 1 1-1.06 1.06L2.44 8 9.97.47a.75.75 0 0 1 1.06 0z"></path></svg></div>
+                    <div class="nav-btn"><svg viewBox="0 0 16 16" fill="white" width="16"><path d="M4.97.47a.75.75 0 0 0 0 1.06L11.44 8 4.97 14.47a.75.75 0 1 0 1.06 1.06L13.56 8 6.03.47a.75.75 0 0 0-1.06 0z"></path></svg></div>
+                </div>
+
+                <div class="search-container" id="top-search-bar" style="display: none;">
+                    <svg class="search-icon" viewBox="0 0 16 16" fill="currentColor" width="16"><path d="M7 1.75a5.25 5.25 0 1 0 0 10.5 5.25 5.25 0 0 0 0-10.5zM.25 7a6.75 6.75 0 1 1 12.096 4.12l3.184 3.185a.75.75 0 1 1-1.06 1.06L11.25 12.2a6.75 6.75 0 0 1-11 0z"></path></svg>
+                    <input type="text" class="search-input" id="music-search" placeholder="What do you want to listen to?">
+                </div>
+
+                <div class="user-profile" onclick="toggleUserMenu()">
+                    <div class="user-avatar"></div>
+                    <span style="font-size: 14px; font-weight: 700;" id="user-name">User</span>
+                </div>
+                <button class="upgrade-btn" onclick="window.location.href='premium.html'">Upgrade</button>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Home Section -->
+                <section id="home-section">
+                    <h1 id="greeting">Good morning</h1>
+                    
+                    <div class="welcome-grid" id="welcome-grid">
+                        <!-- 6 compact cards -->
+                    </div>
+
+                    <div class="section-header">
+                        <h2>Made For You</h2>
+                        <span class="show-all">Show all</span>
+                    </div>
+                    <div class="grid-container" id="made-for-you-grid"></div>
+
+                    <div class="section-header">
+                        <h2>Your favorite artists</h2>
+                        <span class="show-all">Show all</span>
+                    </div>
+                    <div class="grid-container artists-grid" id="artists-grid"></div>
+
+                    <div class="section-header">
+                        <h2>Recently Played</h2>
+                        <span class="show-all">Show all</span>
+                    </div>
+                    <div class="grid-container" id="recently-played-grid"></div>
+                </section>
+
+                <!-- Search Results Section -->
+                <section id="search-section" class="search-results-section">
+                    <h2 id="search-query-title">Browse all</h2>
+                    <div class="grid-container" id="search-results-grid">
+                        <!-- Search results will appear here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Player Bar -->
+        <footer class="player-bar">
+            <audio id="main-audio"></audio>
+            <div class="now-playing">
+                <img src="https://via.placeholder.com/56" alt="Album" class="now-playing-img" id="current-track-img">
+                <div class="track-info">
+                    <h4 id="current-track-title">Select a song</h4>
+                    <p id="current-track-artist">Artist</p>
+                </div>
+                <svg viewBox="0 0 16 16" fill="#B3B3B3" width="16" style="cursor: pointer; margin-left: 8px;" id="heart-icon"><path d="M1.69 2A4.582 4.582 0 0 1 8 2.023 4.583 4.583 0 0 1 14.31 2a4.485 4.485 0 0 1 1.69 3.5c0 2.646-2.084 4.726-3.456 6.098L8 15.124l-4.544-4.526C2.084 9.226 0 7.146 0 4.5A4.485 4.485 0 0 1 1.69 2z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="#B3B3B3" width="20" style="cursor: pointer; margin-left: 12px;" onclick="openOriginalVideo()" id="video-icon"><path d="M23 7l-7 5 7 5V7zM1 4v16h14V4H1z"></path></svg>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <svg class="control-btn" viewBox="0 0 16 16" fill="currentColor" width="16"><path d="M13.151.922a.75.75 0 1 0-1.06 1.06L13.109 3H11.16a3.75 3.75 0 0 0-2.873 1.34l-6.173 7.356A2.25 2.25 0 0 1 .39 12.5H0V14h.391a3.75 3.75 0 0 0 2.873-1.34l6.173-7.356a2.25 2.25 0 0 1 1.724-.804h1.947l-1.017 1.018a.75.75 0 0 0 1.06 1.06L15.98 3.75 13.15.922z"></path></svg>
+                    <svg class="control-btn" viewBox="0 0 16 16" fill="currentColor" width="16"><path d="M3.3 1L.3 3.3v9.4L3.3 15V1zM13 1l3 2.3v9.4l-3 2.3V1z"></path></svg>
+                    <div class="play-pause" onclick="togglePlay()">
+                        <svg id="play-icon" viewBox="0 0 16 16" fill="black" width="16"><path d="M3 1.713a.7.7 0 0 1 1.05-.607l10.89 6.288a.7.7 0 0 1 0 1.212L4.05 14.894A.7.7 0 0 1 3 14.288V1.713z"></path></svg>
+                        <svg id="pause-icon" viewBox="0 0 16 16" fill="black" width="16" style="display: none;"><path d="M2.7 1a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7H2.7zm7.4 0a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-2.6z"></path></svg>
+                    </div>
+                    <svg class="control-btn" viewBox="0 0 16 16" fill="currentColor" width="16"><path d="M12.7 1L15.7 3.3v9.4L12.7 15V1zM3 1L0 3.3v9.4L3 15V1z"></path></svg>
+                    <svg class="control-btn" viewBox="0 0 16 16" fill="currentColor" width="16"><path d="M0 4.75A.75.75 0 0 1 .75 4h14.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 4.75zM0 11.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75z"></path></svg>
+                </div>
+                <div class="progress-container">
+                    <span>0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress-current" id="progress-val"></div>
+                    </div>
+                    <span id="track-duration">3:45</span>
+                </div>
+            </div>
+
+            <div class="volume-controls">
+                <div id="youtube-player" style="width: 160px; height: 90px; border-radius: 8px; overflow: hidden; margin-right: 10px; background: #000; border: 1px solid #333;"></div>
+                
+                <svg id="volume-icon" viewBox="0 0 16 16" fill="currentColor" width="16" class="control-btn"><path d="M12.944 0c-1.137 0-2.138.303-2.993.843L6.044 3.535l-.01.006a.75.75 0 1 0 .798 1.268L10.74 2.223c.563-.355 1.205-.556 1.87-.556a3.25 3.25 0 0 1 3.25 3.25v6.5a3.25 3.25 0 0 1-3.25 3.25 3.25 3.25 0 0 1-1.87-.556l-3.908-2.585a.75.75 0 0 0-.798 1.268l.01.006 3.993 2.643C10.806 15.697 11.807 16 12.944 16a4.75 4.75 0 0 0 4.75-4.75v-6.5a4.75 4.75 0 0 0-4.75-4.75zM0 5.25v5.5A.75.75 0 0 0 .75 11.5h4a.75.75 0 0 0 .75-.75v-5.5A.75.75 0 0 0 4.75 4.5h-4a.75.75 0 0 0-.75.75z"></path></svg>
+                <input type="range" id="volume-slider" min="0" max="100" value="70" style="width: 100px; height: 4px; accent-color: white; cursor: pointer;">
+            </div>
+        </footer>
+    </div>
+
+    <!-- Lockout Modal -->
+    <div id="lockout-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Free Limit Reached</h2>
+            <p>You have listened to your 4 free songs. To continue listening and unlock original music videos, upgrade to Neo-Music Premium.</p>
+            <div class="price-tag" style="margin: 20px 0; color: black; background: #1DB954; width: fit-content; align-self: center; padding: 8px 16px;">Only USD 6,49/mo</div>
+            <button class="upgrade-btn" style="margin: 0; width: 100%;" onclick="window.location.href='premium.html'">Upgrade Now</button>
+            <button class="close-btn" onclick="document.getElementById('lockout-modal').style.display='none'" style="background: none; border: none; color: #b3b3b3; margin-top: 10px; cursor: pointer;">Maybe later</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

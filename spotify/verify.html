@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-Music - Verify Identity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Roboto', sans-serif;
+        }
+        .verify-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .google-logo {
+            width: 75px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #202124;
+        }
+        p {
+            font-size: 16px;
+            color: #202124;
+            margin-bottom: 24px;
+        }
+        .email-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 4px 8px;
+            border: 1px solid #dadce0;
+            border-radius: 16px;
+            width: fit-content;
+            margin: 0 auto 24px;
+            font-size: 14px;
+            color: #3c4043;
+        }
+        .user-icon {
+            width: 20px;
+            height: 20px;
+            background: #1a73e8;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .code-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .code-inputs input {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 24px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            transition: border-color 0.2s;
+        }
+        .code-inputs input:focus {
+            outline: none;
+            border-color: #1a73e8;
+            border-width: 2px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            align-items: center;
+        }
+        .footer-links a {
+            text-decoration: none;
+            color: #1a73e8;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .verify-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .verify-btn:hover {
+            background-color: #1b66c9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .resend-text {
+            font-size: 14px;
+            color: #5f6368;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-container">
+        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google" class="google-logo">
+        <h1>Verify it's you</h1>
+        <p>A verification code was sent to your email</p>
+        
+        <div class="email-display">
+            <div class="user-icon" id="user-initial">U</div>
+            <span id="display-email">user@example.com</span>
+        </div>
+
+        <div class="code-inputs">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 1)" id="c1">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 2)" id="c2">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 3)" id="c3">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 4)" id="c4">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 5)" id="c5">
+        </div>
+
+        <div class="resend-text">
+            Didn't get a code? <a href="#" style="text-decoration: none; color: #1a73e8; font-weight: 500;">Resend</a>
+        </div>
+
+        <div class="footer-links">
+            <a href="login.html">Try another way</a>
+            <button class="verify-btn" onclick="handleVerify()">Verify</button>
+        </div>
+    </div>
+
+    <script>
+        const email = localStorage.getItem('userEmail') || 'user@example.com';
+        document.getElementById('display-email').textContent = email;
+        document.getElementById('user-initial').textContent = email.charAt(0).toUpperCase();
+
+        function moveToNext(el, index) {
+            if (el.value.length === 1 && index < 5) {
+                document.getElementById('c' + (index + 1)).focus();
+            }
+        }
+
+        function handleVerify() {
+            let code = '';
+            for(let i=1; i<=5; i++) {
+                code += document.getElementById('c' + i).value;
+            }
+            
+            if (code.length === 5) {
+                // For now, any 5 digit code works
+                localStorage.setItem('isVerified', 'true');
+                window.location.href = 'index.html';
+            } else {
+                alert('Please enter the 5-digit code');
+            }
+        }
+
+        // Allow backspace to move focus back
+        document.querySelectorAll('.code-inputs input').forEach((input, index) => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    document.getElementById('c' + index).focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

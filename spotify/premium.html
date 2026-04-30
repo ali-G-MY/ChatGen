@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-Music - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --spotify-green: #1DB954;
+            --spotify-black: #121212;
+            --spotify-white: #FFFFFF;
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--spotify-black);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .offer-header {
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 60px;
+        }
+        .offer-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+        .offer-header p {
+            font-size: 24px;
+            margin-bottom: 32px;
+        }
+        .price-tag {
+            background-color: #ffd2d7;
+            color: black;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cards-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .plan-card {
+            background-color: white;
+            color: black;
+            padding: 32px;
+            border-radius: 8px;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .plan-card h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .plan-card .price {
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 32px;
+            flex: 1;
+        }
+        .plan-card li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .plan-card li::before {
+            content: "✓";
+            color: var(--spotify-green);
+            font-weight: 700;
+        }
+        .get-btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 500px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .get-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Payment Form */
+        #payment-section {
+            display: none;
+            background-color: #181818;
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            margin-top: 40px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #b3b3b3;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .buy-btn {
+            width: 100%;
+            background-color: var(--spotify-green);
+            color: black;
+            border: none;
+            padding: 16px;
+            border-radius: 500px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="offer-header" id="header">
+        <h1>Escucha sin límites.</h1>
+        <p>Prueba 1 mes de Premium Individual por <span class="price-tag">USD 0</span>.</p>
+        <p style="font-size: 18px; opacity: 0.8;">Después, solo cuesta USD 6,49 por mes. Cancela cuando quieras.</p>
+    </div>
+
+    <div class="cards-container" id="plans">
+        <div class="plan-card">
+            <span class="price-tag" style="width: fit-content; margin-bottom: 12px;">1 mes gratis</span>
+            <h2>Individual</h2>
+            <p class="price">USD 0 por 1 mes<br><span style="opacity: 0.6">Después, USD 6,49/mes</span></p>
+            <ul>
+                <li>1 cuenta Premium</li>
+                <li>Escucha música sin anuncios</li>
+                <li>Escucha música sin conexión</li>
+                <li>Reproducción bajo demanda</li>
+            </ul>
+            <button class="get-btn" onclick="showPayment()">EMPEZAR</button>
+        </div>
+    </div>
+
+    <div id="payment-section">
+        <h2 style="margin-bottom: 24px;">Detalles de pago</h2>
+        <div class="input-group">
+            <label>Número de tarjeta</label>
+            <input type="text" placeholder="0000 0000 0000 0000">
+        </div>
+        <div style="display: flex; gap: 16px;">
+            <div class="input-group" style="flex: 1;">
+                <label>Fecha de vencimiento</label>
+                <input type="text" placeholder="MM/AA">
+            </div>
+            <div class="input-group" style="flex: 1;">
+                <label>Código de seguridad</label>
+                <input type="text" placeholder="CVV">
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Nombre en la tarjeta</label>
+            <input type="text" placeholder="Ej. Juan Pérez">
+        </div>
+        <button class="buy-btn" onclick="handlePremiumPurchase()">COMPRAR CON TARJETA</button>
+        
+        <!-- Official PayPal Form -->
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" id="paypal-form">
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" value="aliusaalfonzo@gmail.com">
+            <input type="hidden" name="item_name" value="Neo-Music Premium">
+            <input type="hidden" name="amount" value="6.49">
+            <input type="hidden" name="currency_code" value="USD">
+            <input type="hidden" name="return" value="index.html">
+            
+            <button type="submit" class="paypal-btn" onclick="localStorage.setItem('isPremium', 'true')">
+                <svg viewBox="0 0 24 24" width="24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.723a1.603 1.603 0 0 1 1.584-1.327h9.232c3.411 0 5.485 1.637 5.485 4.862 0 1.29-.283 2.502-.823 3.526-.642 1.218-1.554 2.15-2.71 2.766-.563.3-1.221.528-1.953.673l-.401.072c-.886.136-1.503.541-1.745 1.34l-.062.203-.796 3.754a.43.43 0 0 1-.418.34H7.076z"></path></svg>
+                Pagar con PayPal
+            </button>
+        </form>
+        <p style="font-size: 11px; text-align: center; margin-top: 16px; color: #b3b3b3;">Al hacer clic en COMPRAR AHORA, aceptas los Términos de Neo-Music.</p>
+    </div>
+
+    <script>
+        function showPayment() {
+            document.getElementById('plans').style.display = 'none';
+            document.getElementById('header').style.display = 'none';
+            document.getElementById('payment-section').style.display = 'block';
+        }
+
+        function handlePremiumPurchase() {
+            // This is for the Card payment simulation
+            alert('¡Felicidades! Ahora eres Neo-Music Premium.');
+            localStorage.setItem('isPremium', 'true');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

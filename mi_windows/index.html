@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Clone</title>
+    <!-- Segoe UI Font for exact replica -->
+    <style>
+        @font-face {
+            font-family: 'Segoe UI Variable';
+            src: local('Segoe UI');
+        }
+    </style>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Desktop Environment -->
+    <main id="desktop">
+        <!-- Desktop Grid System -->
+        <div class="desktop-grid">
+            <div class="desktop-icon" ondblclick="openApp('Papelera de reciclaje', 'bx bx-trash', 'recycle')">
+                <img src="https://img.icons8.com/color/48/000000/recycle-bin.png" alt="Recycle Bin">
+                <span>Papelera de reciclaje</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openApp('Microsoft Edge', 'bx bx-globe', 'edge')">
+                <img src="https://img.icons8.com/color/48/000000/ms-edge-new.png" alt="Edge">
+                <span>Microsoft Edge</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openApp('Explorador de archivos', 'bx bx-folder', 'explorer')">
+                <img src="https://img.icons8.com/color/48/000000/folder-invoices--v1.png" alt="Folder">
+                <span>Nueva carpeta</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openApp('Bloc de notas', 'bx bx-notepad', 'notepad')">
+                <img src="https://img.icons8.com/color/48/000000/notepad.png" alt="Notepad">
+                <span>Bloc de notas</span>
+            </div>
+        </div>
+
+        <div id="windows-container"></div>
+
+        <!-- Windows 11 Start Menu -->
+        <div id="start-menu" class="hidden">
+            <div class="start-menu-inner">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Escribe aquí para buscar">
+                </div>
+                
+                <!-- Pinned Section -->
+                <div class="section-header">
+                    <h3>Anclado</h3>
+                    <button class="all-apps">Todas las aplicaciones <i class='bx bx-chevron-right'></i></button>
+                </div>
+                
+                <div class="pinned-apps">
+                    <div class="app-icon" onclick="openApp('Microsoft Edge', 'bx bx-globe', 'edge')">
+                        <img src="https://img.icons8.com/color/48/000000/ms-edge-new.png">
+                        <span>Edge</span>
+                    </div>
+                    <div class="app-icon" onclick="openApp('Word', 'bx bx-file', 'word')">
+                        <img src="https://img.icons8.com/color/48/000000/microsoft-word-2019--v2.png">
+                        <span>Word</span>
+                    </div>
+                    <div class="app-icon" onclick="openApp('Excel', 'bx bx-file', 'excel')">
+                        <img src="https://img.icons8.com/color/48/000000/microsoft-excel-2019--v1.png">
+                        <span>Excel</span>
+                    </div>
+                    <div class="app-icon" onclick="openApp('PowerPoint', 'bx bx-file', 'ppt')">
+                        <img src="https://img.icons8.com/color/48/000000/microsoft-powerpoint-2019--v1.png">
+                        <span>PowerPoint</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/microsoft-mail.png">
+                        <span>Correo</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/calendar--v1.png">
+                        <span>Calendario</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/windows-store.png">
+                        <span>Microsoft Store</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/photos.png">
+                        <span>Fotos</span>
+                    </div>
+                    <div class="app-icon" onclick="openApp('Configuración', 'bx bx-cog', 'settings')">
+                        <img src="https://img.icons8.com/color/48/000000/settings--v1.png">
+                        <span>Configuración</span>
+                    </div>
+                    <div class="app-icon" onclick="openApp('Calculadora', 'bx bx-calculator', 'calc')">
+                        <img src="https://img.icons8.com/color/48/000000/calculator--v1.png">
+                        <span>Calculadora</span>
+                    </div>
+                    <div class="app-icon" onclick="openApp('Bloc de notas', 'bx bx-notepad', 'notepad')">
+                        <img src="https://img.icons8.com/color/48/000000/notepad.png">
+                        <span>Bloc de notas</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/spotify--v1.png">
+                        <span>Spotify</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/xbox--v1.png">
+                        <span>Xbox</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/twitter--v1.png">
+                        <span>Twitter</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/netflix-desktop-app.png">
+                        <span>Netflix</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png">
+                        <span>WhatsApp</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/color/48/000000/paint-3d.png">
+                        <span>Paint</span>
+                    </div>
+                    <div class="app-icon">
+                        <img src="https://img.icons8.com/fluency/48/000000/file-explorer.png">
+                        <span>Explorador</span>
+                    </div>
+                </div>
+
+                <!-- Recommended Section -->
+                <div class="section-header" style="margin-top: 15px;">
+                    <h3>Recomendado</h3>
+                    <button class="all-apps">Más <i class='bx bx-chevron-right'></i></button>
+                </div>
+
+                <div class="recommended-apps">
+                    <div class="rec-item">
+                        <img src="https://img.icons8.com/color/48/000000/ms-excel.png">
+                        <div class="rec-info">
+                            <span class="rec-title">Presupuesto_2026.xlsx</span>
+                            <span class="rec-desc">Hace 1 hora</span>
+                        </div>
+                    </div>
+                    <div class="rec-item">
+                        <img src="https://img.icons8.com/color/48/000000/notepad.png">
+                        <div class="rec-info">
+                            <span class="rec-title">Ideas_proyecto.txt</span>
+                            <span class="rec-desc">Ayer a las 14:30</span>
+                        </div>
+                    </div>
+                    <div class="rec-item">
+                        <img src="https://img.icons8.com/color/48/000000/ms-word.png">
+                        <div class="rec-info">
+                            <span class="rec-title">Reporte_final.docx</span>
+                            <span class="rec-desc">Hace 2 días</span>
+                        </div>
+                    </div>
+                    <div class="rec-item">
+                        <img src="https://img.icons8.com/color/48/000000/image.png">
+                        <div class="rec-info">
+                            <span class="rec-title">Captura_pantalla.png</span>
+                            <span class="rec-desc">Hace 3 días</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Menu Footer -->
+            <div class="start-footer">
+                <div class="user-profile">
+                    <img src="https://img.icons8.com/color/48/000000/test-account.png">
+                    <span>Usuario Windows</span>
+                </div>
+                <div class="power-btn" title="Inicio/Apagado">
+                    <i class='bx bx-power-off'></i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Taskbar -->
+    <nav id="taskbar" class="dark-mode">
+        
+        <!-- Center (Start Button, Search, Task View, Widgets, Chat, Apps) -->
+        <div class="taskbar-center" id="taskbar-apps">
+            <!-- Start Button -->
+            <div class="taskbar-icon start-btn" id="start-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Windows_11_logo.svg" alt="Start" width="22" height="22">
+            </div>
+            
+            <!-- Search -->
+            <div class="taskbar-icon active search-icon">
+                <img src="https://img.icons8.com/fluency/48/000000/search.png" alt="Search" width="22" height="22">
+            </div>
+
+            <!-- Task view -->
+            <div class="taskbar-icon">
+                <img src="https://img.icons8.com/fluency/48/000000/task-view.png" alt="Task View" width="22" height="22">
+            </div>
+            
+            <!-- Widgets -->
+            <div class="taskbar-icon">
+                <img src="https://img.icons8.com/color/48/000000/widget.png" alt="Widgets" width="22" height="22">
+            </div>
+            
+            <!-- Default Edge Icon -->
+            <div class="taskbar-icon" onclick="openApp('Microsoft Edge', 'bx bx-globe', 'edge')">
+                <img src="https://img.icons8.com/color/48/000000/ms-edge-new.png" width="24" height="24">
+            </div>
+            
+            <!-- Explorer Icon -->
+            <div class="taskbar-icon" onclick="openApp('Explorador de archivos', 'bx bx-folder', 'explorer')">
+                <img src="https://img.icons8.com/fluency/48/000000/file-explorer.png" width="24" height="24">
+            </div>
+
+            <!-- Store Icon -->
+            <div class="taskbar-icon">
+                <img src="https://img.icons8.com/color/48/000000/windows-store.png" width="24" height="24">
+            </div>
+        </div>
+
+        <!-- Right (Tray, Network, Sound, Battery, DateTime) -->
+        <div class="taskbar-right">
+            <div class="tray-icon hide-sm"><i class='bx bx-chevron-up'></i></div>
+            
+            <div class="system-icons-group tray-icon">
+                <i class='bx bx-wifi'></i>
+                <i class='bx bxs-volume-full'></i>
+                <i class='bx bx-battery'></i>
+            </div>
+            
+            <!-- Clock & Date -->
+            <div class="taskbar-time tray-icon" id="clock">
+                <div id="time">00:00</div>
+                <div id="date">01/01/2026</div>
+            </div>
+
+            <!-- Show Desktop tiny sliver -->
+            <div class="show-desktop" id="show-desktop"></div>
+        </div>
+        
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

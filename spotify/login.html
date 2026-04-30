@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-Music - Login with Google</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Roboto', sans-serif;
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .google-logo {
+            width: 75px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #202124;
+        }
+        p {
+            font-size: 16px;
+            color: #202124;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #5f6368;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #1a73e8;
+            border-width: 2px;
+            padding: 11px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            align-items: center;
+        }
+        .footer-links a {
+            text-decoration: none;
+            color: #1a73e8;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .next-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .next-btn:hover {
+            background-color: #1b66c9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .brand-spotify {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #5f6368;
+        }
+        .brand-spotify strong {
+            color: #1DB954;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google" class="google-logo">
+        <h1>Sign in</h1>
+        <p>Use your Google Account</p>
+        
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Email or phone" required>
+        </div>
+        
+        <div class="input-group" style="margin-top: 10px;">
+            <a href="#" style="text-decoration: none; color: #1a73e8; font-size: 14px; font-weight: 500;">Forgot email?</a>
+        </div>
+
+        <p style="text-align: left; font-size: 14px; color: #5f6368; margin-top: 30px;">
+            Not your computer? Use Guest mode to sign in privately. <a href="#" style="text-decoration: none; color: #1a73e8; font-weight: 500;">Learn more</a>
+        </p>
+
+        <div class="footer-links">
+            <a href="#">Create account</a>
+            <button class="next-btn" onclick="handleNext()">Next</button>
+        </div>
+
+        <div class="brand-spotify">
+            Powered by <strong>Neo-Music</strong>
+        </div>
+    </div>
+
+    <script>
+        function handleNext() {
+            const email = document.getElementById('email').value;
+            if (email) {
+                localStorage.setItem('userEmail', email);
+                window.location.href = 'verify.html';
+            } else {
+                alert('Please enter an email');
+            }
+        }
+    </script>
+</body>
+</html>
